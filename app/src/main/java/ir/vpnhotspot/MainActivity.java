@@ -360,7 +360,7 @@ public class MainActivity extends Activity {
         updateStatusRows(all, vpnInterface);
         updateHint(all, vpnInterface);
 
-        tvStatGuests.setText(getString(R.string.lan_only));
+        tvStatGuests.setText(subnetLabel(bestHotspot(all)));
         tvStatIp.setText(vpnInterface == null ? getString(R.string.dash) : vpnInterface);
         tvStatDns.setText(shortDns(selectedDnsValue()));
 
@@ -373,6 +373,26 @@ public class MainActivity extends Activity {
             lastPhase = null;
             renderServiceState();
         }
+    }
+
+    /** Turns 192.168.43.1/24 into 192.168.43.0/24 so the hero card shows a real subnet. */
+    private String subnetLabel(Interfaces.Entry ap) {
+        if (ap == null || ap.ip == null || ap.prefix <= 0) {
+            return getString(R.string.dash);
+        }
+        String[] parts = ap.ip.split("\\.");
+        if (parts.length != 4) {
+            return ap.ip;
+        }
+        int prefix = ap.prefix;
+        long address = 0L;
+        for (String part : parts) {
+            address = (address << 8) | (Long.parseLong(part) & 0xFF);
+        }
+        long mask = prefix == 0 ? 0L : (0xFFFFFFFFL << (32 - prefix)) & 0xFFFFFFFFL;
+        long network = address & mask;
+        return ((network >> 24) & 0xFF) + "." + ((network >> 16) & 0xFF) + "."
+                + ((network >> 8) & 0xFF) + "." + (network & 0xFF) + "/" + prefix;
     }
 
     private String shortDns(String value) {
