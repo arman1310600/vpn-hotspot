@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<style>
+  :root{--bg:#070B14;--surf:#101827;--surf2:#16213A;--in:#0C1322;--bd:#1F2A44;--a:#2DD4BF;--a2:#38BDF8;--a3:#A855F7;--tx:#F8FAFC;--mu:#94A3B8;--mu2:#64748B;--ok:#34D399;--wa:#FBBF24;--da:#FB7185}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#060910;font-family:Tahoma,"Segoe UI",system-ui,sans-serif;padding:0;margin:0;overflow:hidden}
+  .rowx{display:flex;gap:22px;direction:ltr;justify-content:center;align-items:flex-start}
+  .stage{width:max-content;margin:0 auto;transform:scale(.645);transform-origin:top center;direction:ltr}
+  .phone{position:relative;flex:none;width:330px;border-radius:44px;padding:10px;background:linear-gradient(160deg,#1b2745,#0a0f1b 60%);box-shadow:0 34px 70px rgba(0,0,0,.75),0 0 0 1px rgba(120,160,255,.16),inset 0 1px 0 rgba(255,255,255,.08)}
+  .screen{position:relative;border-radius:36px;overflow:hidden;background:var(--bg);height:720px}
+  .aurora{position:absolute;inset:-20%;filter:blur(38px);opacity:.85}
+  .o1{position:absolute;width:340px;height:340px;left:-90px;top:-40px;border-radius:50%;background:radial-gradient(circle,rgba(45,212,191,.55),transparent 68%)}
+  .o2{position:absolute;width:380px;height:380px;right:-130px;top:120px;border-radius:50%;background:radial-gradient(circle,rgba(56,189,248,.42),transparent 68%)}
+  .o3{position:absolute;width:400px;height:400px;left:-60px;bottom:-120px;border-radius:50%;background:radial-gradient(circle,rgba(168,85,247,.36),transparent 68%)}
+  .grain{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1px);background-size:26px 26px;opacity:.5}
+  .content{position:relative;height:100%;overflow:hidden;padding:14px 16px 0}
+  .statusbar{display:flex;justify-content:space-between;align-items:center;color:#cbd5e1;font-size:11px;font-weight:600;padding:2px 6px 10px;font-family:Consolas,monospace}
+  .hd{display:flex;align-items:center;gap:10px}
+  .logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(140deg,#2DD4BF,#38BDF8 55%,#6366F1);display:grid;place-items:center;box-shadow:0 8px 22px rgba(45,212,191,.35)}
+  .logo svg{width:23px;height:23px}
+  .hname{font-size:14px;font-weight:800;color:var(--tx);line-height:1.2}
+  .hsub{font-size:9px;white-space:nowrap;color:var(--mu);margin-top:2px}
+  .pill{display:inline-flex;align-items:center;gap:4px;flex:none;padding:4px 8px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);font-size:9.5px;font-weight:700;color:#cbd5e1}
+  .hero{margin-top:12px;border-radius:26px;padding:14px;background:linear-gradient(315deg,#17304A,#121B33 50%,#0C1220);border:1px solid #2B3D63;box-shadow:0 18px 40px rgba(0,0,0,.5)}
+  .row{display:flex;align-items:center}
+  .pulse{position:relative;width:42px;height:42px;flex:none;display:grid;place-items:center}
+  .pulse .core{width:13px;height:13px;border-radius:50%;background:var(--ok);box-shadow:0 0 18px 4px rgba(52,211,153,.65)}
+  .pulse .r1,.pulse .r2{position:absolute;inset:0;border-radius:50%;border:2px solid rgba(52,211,153,.55);animation:ping 2.4s ease-out infinite}
+  .pulse .r2{animation-delay:1.2s}
+  @keyframes ping{0%{transform:scale(.35);opacity:.9}100%{transform:scale(1);opacity:0}}
+  .stitle{font-size:16.5px;font-weight:800;color:var(--ok)}
+  .ssub{font-size:10.5px;color:var(--mu);font-family:Consolas,monospace;margin-top:3px;direction:ltr;text-align:right}
+  .graph{margin-top:12px;height:92px;border-radius:18px;background:linear-gradient(270deg,#0A1220,#060B14);border:1px solid #1B2740;position:relative;overflow:hidden}
+  .stats{display:flex;margin-top:10px;align-items:center}
+  .stat{flex:1;text-align:center}
+  .sl{font-size:9px;font-weight:700;color:var(--mu);letter-spacing:.04em}
+  .sv{font-size:11px;white-space:nowrap;font-weight:800;color:var(--tx);font-family:Consolas,monospace;margin-top:4px}
+  .sep{width:1px;height:26px;background:var(--bd)}
+  .cta{margin-top:14px;height:54px;border-radius:18px;background:linear-gradient(90deg,#FB7185,#F43F5E);display:flex;align-items:center;justify-content:center;gap:9px;color:#041018;font-weight:800;font-size:15px;box-shadow:0 12px 28px rgba(251,113,133,.28)}
+  .cta svg{width:17px;height:17px}
+  .ghosts{display:flex;gap:9px;margin-top:9px}
+  .ghost{flex:1;height:44px;border-radius:14px;background:rgba(255,255,255,.09);border:1px solid #2A3A5F;display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;color:var(--tx);font-weight:600}
+  .ghost svg{width:14px;height:14px;opacity:.8}
+  .card{margin-top:12px;border-radius:24px;padding:15px;background:linear-gradient(270deg,#13203A,#0E1626 45%,#0B121F);border:1px solid #243252}
+  .chead{display:flex;align-items:center;justify-content:space-between}
+  .ctitle{font-size:13.5px;font-weight:800;color:var(--tx)}
+  .live{font-size:9px;font-weight:800;color:var(--a);background:rgba(45,212,191,.11);border:1px solid rgba(45,212,191,.3);padding:4px 9px;border-radius:999px;letter-spacing:.08em}
+  .srow{display:flex;align-items:center;gap:9px;margin-top:13px}
+  .srow:first-of-type{margin-top:14px}
+  .srow svg{width:17px;height:17px;flex:none}
+  .sname{flex:1;font-size:12px;color:var(--mu)}
+  .badge{font-size:10px;font-weight:800;white-space:nowrap;padding:4px 8px;border-radius:999px;font-family:Consolas,monospace}
+  .bok{color:var(--ok);background:rgba(45,212,191,.1);border:1px solid rgba(45,212,191,.3)}
+  .bwa{color:var(--wa);background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.3)}
+  .brew{color:var(--a);background:rgba(45,212,191,.11);border:1px solid rgba(45,212,191,.3);letter-spacing:.08em}
+  .fade{position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(to top,#070B14,transparent)}
+  .nav{position:absolute;bottom:9px;left:0;right:0;display:flex;justify-content:center}
+  .nav div{width:112px;height:4px;border-radius:4px;background:rgba(255,255,255,.28)}
+  .wide{width:720px}
+  .module{border-radius:26px;padding:22px;background:linear-gradient(270deg,#13203A,#0C1322);border:1px solid #243252;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+  .row2{display:flex;gap:18px;align-items:flex-start}
+  .hint{margin-top:11px;padding:9px 13px;border-radius:999px;background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.3);color:var(--wa);font-size:11px}
+</style>
+</head>
+<body><div class="stage"><div class="rowx">
+
+<!-- PHONE 1 : active -->
+<div class="phone"><div class="screen">
+  <div class="aurora"><div class="o1"></div><div class="o2"></div><div class="o3"></div></div><div class="grain"></div>
+  <div class="content">
+    <div class="statusbar"><span>9:41</span><span>5G &#926; 82%</span></div>
+    <div class="hd">
+      <div class="logo"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2 20 5.5v5.6c0 5.2-3.4 9.6-8 10.7-4.6-1.1-8-5.5-8-10.7V5.5L12 2Z" fill="#041018" opacity=".22"/><path d="m8 12 5-5 1.6 1.6L10.2 13 8 10.8Z" fill="#041018"/><path d="m6.6 11.4 1.6 1.6L12 9.2" stroke="#041018" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+      <div style="flex:1"><div class="hname">هات‌اسپات VPN</div><div class="hsub">VPN را روی هات‌اسپات پخش کن</div></div>
+      <div class="pill"><span style="color:#FBBF24">★</span> متن‌باز · v1.0</div>
+    </div>
+
+    <div class="hero">
+      <div class="row">
+        <div class="pulse"><div class="r1"></div><div class="r2"></div><div class="core"></div></div>
+        <div style="flex:1;margin-right:10px">
+          <div class="stitle">تونل فعال است</div>
+          <div class="ssub">wlan0 → tun0 → internet</div>
+        </div>
+      </div>
+      <div class="graph">
+        <svg viewBox="0 0 300 92" width="100%" height="92">
+          <defs>
+            <linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#2DD4BF"/><stop offset="1" stop-color="#38BDF8"/></linearGradient>
+            <linearGradient id="g2" x1="0" x2="1"><stop offset="0" stop-color="#38BDF8"/><stop offset="1" stop-color="#A855F7"/></linearGradient>
+            <radialGradient id="h1"><stop offset="0" stop-color="#2DD4BF" stop-opacity=".5"/><stop offset="1" stop-color="#2DD4BF" stop-opacity="0"/></radialGradient>
+            <radialGradient id="h2"><stop offset="0" stop-color="#38BDF8" stop-opacity=".55"/><stop offset="1" stop-color="#38BDF8" stop-opacity="0"/></radialGradient>
+            <radialGradient id="h3"><stop offset="0" stop-color="#A855F7" stop-opacity=".5"/><stop offset="1" stop-color="#A855F7" stop-opacity="0"/></radialGradient>
+          </defs>
+          <circle cx="46" cy="40" r="34" fill="url(#h1)"/>
+          <circle cx="150" cy="40" r="38" fill="url(#h2)"/>
+          <circle cx="254" cy="40" r="34" fill="url(#h3)"/>
+          <line x1="62" y1="40" x2="134" y2="40" stroke="url(#g1)" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="166" y1="40" x2="238" y2="40" stroke="url(#g2)" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="78" cy="40" r="2.6" fill="#2DD4BF"/><circle cx="98" cy="40" r="2.6" fill="#2DD4BF" opacity=".8"/><circle cx="118" cy="40" r="2.6" fill="#2DD4BF" opacity=".55"/>
+          <circle cx="182" cy="40" r="2.6" fill="#A855F7"/><circle cx="202" cy="40" r="2.6" fill="#A855F7" opacity=".8"/><circle cx="222" cy="40" r="2.6" fill="#A855F7" opacity=".55"/>
+          <circle cx="46" cy="40" r="14" fill="#0B1220" stroke="#2DD4BF" stroke-width="2"/><circle cx="46" cy="40" r="4.5" fill="#2DD4BF"/>
+          <circle cx="254" cy="40" r="14" fill="#0B1220" stroke="#A855F7" stroke-width="2"/><circle cx="254" cy="40" r="4.5" fill="#A855F7"/>
+          <circle cx="150" cy="40" r="20" fill="none" stroke="#38BDF8" stroke-opacity=".4" stroke-width="1.2"/>
+          <circle cx="150" cy="40" r="14" fill="#0B1220" stroke="#38BDF8" stroke-width="2.2"/>
+          <path d="M150 33 L156.5 36.6 V41.6 L150 47 L143.5 41.6 V36.6 Z" fill="#14B8A6"/>
+          <text x="46" y="76" fill="#94A3B8" font-size="8" text-anchor="middle" font-family="Tahoma">گوشی‌ها</text>
+          <text x="150" y="76" fill="#94A3B8" font-size="8" text-anchor="middle" font-family="Tahoma">VPN</text>
+          <text x="254" y="76" fill="#94A3B8" font-size="8" text-anchor="middle" font-family="Tahoma">اینترنت</text>
+        </svg>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="sl">SUBNET</div><div class="sv">LAN</div></div>
+        <div class="sep"></div>
+        <div class="stat"><div class="sl">IP خروجی</div><div class="sv">tun0</div></div>
+        <div class="sep"></div>
+        <div class="stat"><div class="sl">DNS</div><div class="sv">خودکار</div></div>
+      </div>
+    </div>
+
+    <div class="cta"><svg viewBox="0 0 24 24" fill="#041018"><rect x="6.5" y="6.5" width="11" height="11" rx="2"/></svg> توقف و پاک‌سازی</div>
+    <div class="ghosts">
+      <div class="ghost"><svg viewBox="0 0 24 24" fill="#94A3B8"><path d="M17.65 6.35A7.96 7.96 0 0 0 12 4a8 8 0 1 0 7.73 10h-2.08A6 6 0 1 1 16.22 7.78L13 11h7V4l-2.35 2.35Z"/></svg> به‌روزرسانی</div>
+      <div class="ghost"><svg viewBox="0 0 24 24" fill="#94A3B8"><rect x="6.5" y="6.5" width="11" height="11" rx="2"/></svg> پاک‌سازی</div>
+    </div>
+
+    <div class="card">
+      <div class="chead"><div class="ctitle">وضعیت لحظه‌ای</div><div class="live">LIVE</div></div>
+      <div class="srow"><svg viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5" stroke-opacity=".6"/><circle cx="12" cy="12" r="1.6" fill="#38BDF8" stroke="none"/></svg><div class="sname">تونل VPN</div><div class="badge bok">متصل · tun0</div></div>
+      <div class="srow"><svg viewBox="0 0 24 24" fill="#2DD4BF"><path d="M18 16.1c-.8 0-1.4.3-2 .8l-7-4.2c.1-.2.1-.5.1-.7s0-.5-.1-.7l7-4.1c.5.5 1.3.8 2 .8a3 3 0 1 0-3-3c0 .2 0 .5.1.7L8 9.8c-.5-.5-1.2-.8-2-.8a3 3 0 0 0 0 6c.8 0 1.5-.3 2-.8l7.2 4.2c-.1.2-.1.4-.1.6a2 2 0 1 0 2-2Z"/></svg><div class="sname">هات‌اسپات</div><div class="badge bok">پیدا شد · wlan0</div></div>
+      <div class="srow"><svg viewBox="0 0 24 24" fill="#FBBF24"><path d="M12 1 3 5v6c0 5.6 3.8 10.7 9 12 5.2-1.3 9-6.4 9-12V5l-9-4Zm0 6a4 4 0 0 1 4 4v1h.5a1.5 1.5 0 0 1 1.5 1.5v4A1.5 1.5 0 0 1 16.5 19h-9A1.5 1.5 0 0 1 6 17.5v-4A1.5 1.5 0 0 1 7.5 12H8v-1a4 4 0 0 1 4-4Z"/></svg><div class="sname">دسترسی Root</div><div class="badge bok">فعال · su</div></div>
+    </div>
+    <div class="fade"></div>
+  </div>
+  <div class="nav"><div></div></div>
+</div></div>
+
+<!-- PHONE 2 : settings + log -->
+<div class="phone"><div class="screen">
+  <div class="aurora"><div class="o1"></div><div class="o2"></div><div class="o3"></div></div><div class="grain"></div>
+  <div class="content">
+    <div class="statusbar"><span>9:41</span><span>5G &#926; 82%</span></div>
+    <div class="card" style="margin-top:4px">
+      <div class="ctitle">تنظیمات اتصال</div>
+      <div style="font-size:10.5px;color:var(--mu);margin-top:4px;line-height:1.6">اینترفیس‌های داخل گوشی؛ پیشنهادهای خودکار با برچسب مشخص شده‌اند.</div>
+      <div class="sl" style="margin-top:15px">اینترفیس هات‌اسپات</div>
+      <div style="margin-top:6px;height:52px;border-radius:14px;background:var(--in);border:1px solid var(--bd);display:flex;align-items:center;padding:0 13px;gap:9px">
+        <span style="width:8px;height:8px;border-radius:50%;background:var(--a)"></span>
+        <span style="flex:1;font-size:11.5px;color:var(--tx);font-family:Consolas,monospace;white-space:nowrap">wlan0 · 192.168.43.1</span>
+        <span class="pill" style="font-size:8.5px;padding:3px 7px">هات‌اسپات</span>
+      </div>
+      <div class="sl" style="margin-top:13px">اینترفیس VPN</div>
+      <div style="margin-top:6px;height:52px;border-radius:14px;background:var(--in);border:1px solid var(--bd);display:flex;align-items:center;padding:0 13px;gap:9px">
+        <span style="width:8px;height:8px;border-radius:50%;background:var(--a2)"></span>
+        <span style="flex:1;font-size:11.5px;color:var(--tx);font-family:Consolas,monospace;white-space:nowrap">tun0 · 10.8.0.2</span>
+        <span class="pill" style="font-size:8.5px;padding:3px 7px">VPN</span>
+      </div>
+      <div class="sl" style="margin-top:13px">DNS خروجی</div>
+      <div style="margin-top:6px;height:52px;border-radius:14px;background:var(--in);border:1px solid var(--bd);display:flex;align-items:center;padding:0 13px">
+        <span style="font-size:12.5px;color:var(--tx)">DNS خود VPN (خودکار)</span>
+      </div>
+      <div class="ghost" style="margin-top:13px;height:44px"><svg viewBox="0 0 24 24" fill="#94A3B8"><path d="M12 7a5 5 0 0 1 5 5c0 0 2-8 5-9-3 1-10 4-10 4Zm0 10a5 5 0 0 1-5-5s-2 8-5 9c3-1 10-4 10-4Z"/></svg> تنظیمات هات‌اسپات</div>
+    </div>
+
+    <div class="card">
+      <div class="chead"><div class="ctitle">گزارش زنده</div><div style="font-family:Consolas,monospace;font-size:9px;color:var(--mu2)">در حال نوشتن…</div></div>
+      <div style="margin-top:11px;border-radius:16px;background:linear-gradient(270deg,#0A101C,#070B14);border:1px solid var(--bd);padding:11px;font-family:Consolas,monospace;font-size:9.5px;line-height:1.9;direction:ltr;text-align:left;color:#94A3B8;height:150px;overflow:hidden">
+        <div><span style="color:#2DD4BF">[ok]</span> root shell ready (su)</div>
+        <div><span style="color:#2DD4BF">[ok]</span> ap=wlan0 192.168.43.1</div>
+        <div><span style="color:#2DD4BF">[ok]</span> vpn=tun0 10.8.0.2</div>
+        <div><span style="color:#38BDF8">[..]</span> ip rule add 51820 pref 5250</div>
+        <div><span style="color:#38BDF8">[..]</span> dns forwarder on 192.168.43.1:5353</div>
+        <div><span style="color:#2DD4BF">[ok]</span> clients -> tun0 masquerade</div>
+        <div><span style="color:#2DD4BF">[ok]</span> ip6tables REJECT for guests</div>
+        <div><span style="color:#34D399">[up]</span> tunnel active · rules verified</div>
+      </div>
+    </div>
+    <div class="fade"></div>
+  </div>
+  <div class="nav"><div></div></div>
+</div></div>
+
+</div></div></body>
+</html>
