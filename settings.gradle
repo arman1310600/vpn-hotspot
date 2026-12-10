@@ -1,11 +1,11 @@
 pluginManagement {
-    // Aliyun mirrors are tried first so the project still builds where dl.google.com is blocked.
-    // Pass -PcanonicalRepos to use only Google Maven / Maven Central (CI does this).
+    // Aliyun mirrors are listed first because mavenCentral occasionally rate-limits CI (HTTP 429).
+    // Pass -PcanonicalRepos to use only Google Maven / Maven Central.
     repositories {
         if (!providers.gradleProperty('canonicalRepos').isPresent()) {
             maven { url 'https://maven.aliyun.com/repository/google' }
-            maven { url 'https://repo1.maven.org/maven2' }
-            maven { url 'https://maven.aliyun.com/repository/central' }
+            maven { url 'https://maven.aliyun.com/repository/public' }
+            maven { url 'https://maven.aliyun.com/repository/gradle-plugin' }
         }
         google()
         mavenCentral()
@@ -17,8 +17,7 @@ dependencyResolutionManagement {
     repositories {
         if (!providers.gradleProperty('canonicalRepos').isPresent()) {
             maven { url 'https://maven.aliyun.com/repository/google' }
-            maven { url 'https://repo1.maven.org/maven2' }
-            maven { url 'https://maven.aliyun.com/repository/central' }
+            maven { url 'https://maven.aliyun.com/repository/public' }
         }
         google()
         mavenCentral()

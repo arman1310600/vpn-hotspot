@@ -12,14 +12,14 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Set up JDK 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
 
       # The runner image already ships the Android SDK, so no setup-android step is needed.
       - name: Build debug APK
-        run: ./gradlew --no-daemon -PcanonicalRepos assembleDebug
+        run: ./gradlew --no-daemon assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
